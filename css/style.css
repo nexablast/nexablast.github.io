@@ -111,8 +111,8 @@ ul.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:14px;he
 .card p{color:#c9cfd8;font-size:15.5px;margin:0}
 .card .ab{margin-top:auto;padding-top:10px;border-top:1px solid var(--edge);font-size:15px;color:#c9cfd8}
 .card .ab b{color:var(--amber)}
-.mech .pic{aspect-ratio:840/590;background:radial-gradient(circle at 50% 70%,#1c2530,#0b0e13)}
-.mech .pic img{object-fit:contain}
+.mech .pic{aspect-ratio:4/5;background:radial-gradient(circle at 50% 70%,#1c2530,#0b0e13)}
+.mech .pic img{object-fit:cover;object-position:50% 20%}
 .feat{background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);padding:24px}
 .feat .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,170,43,.14);display:grid;place-items:center;margin-bottom:12px;
   color:var(--amber)}

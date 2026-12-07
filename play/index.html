@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Nexablast web shell: Godot 4.7.1 godot.html + the mechs.pck preload (see the start block) -->
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
@@ -111,7 +112,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":101314148,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"mechs.pck":64702196,"index.pck":74517128,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -199,7 +200,10 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
+		// Nexablast: Engine.startGame() plus a second pack. The mech textures travel in mechs.pck (GitHub Pages takes
+		// files up to 100 MB; tools/build.ps1 -Only web); both packs download at once and the game mounts mechs.pck
+		// first thing (core/game.gd). Without the file the game still runs, with untextured mechs.
+		engine.config.update({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -209,7 +213,15 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}).then(() => {
+		});
+		const exe = engine.config.executable;
+		const pack = engine.config.mainPack || `${exe}.pck`;
+		engine.config.args = ['--main-pack', pack].concat(engine.config.args);
+		Promise.all([
+			engine.init(exe),
+			engine.preloadFile(pack, pack),
+			engine.preloadFile('mechs.pck', 'mechs.pck').catch((err) => console.warn('mechs.pck:', err)),
+		]).then(() => engine.start()).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}

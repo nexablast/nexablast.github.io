@@ -1,4 +1,4 @@
-// Nexablast website: the phone menu, the screenshot lightbox, and the hero video only when motion is welcome.
+// Nexablast website: the phone menu, the language switch, the screenshot lightbox, and the hero video only when motion is welcome.
 (function () {
   var btn = document.querySelector(".menu-btn"), nav = document.querySelector(".top nav");
   if (btn && nav) {
@@ -8,6 +8,12 @@
     });
     nav.addEventListener("click", function (e) { if (e.target.tagName === "A") nav.classList.remove("open"); });
   }
+  // the TR / EN switch: the choice is remembered, so the home page (English on a first visit) opens in it next time
+  document.querySelectorAll("a.lang").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("nx_lang", a.getAttribute("hreflang")); } catch (e) {}
+    });
+  });
   var hero = document.querySelector(".hero video");
   if (hero && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     hero.removeAttribute("autoplay");
