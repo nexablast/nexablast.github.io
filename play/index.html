@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Nexablast web shell: Godot 4.7.1 godot.html + the mechs.pck preload (see the start block) -->
+<!-- Nexablast web shell: Godot 4.7.1 godot.html + the mechs.pck preload (see the start block) + the loading panel in
+     Turkish or English (the site's rule: Turkish when the visitor picked TR with the site's TR / EN switch, nx_lang) -->
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
@@ -71,10 +72,66 @@ body {
 	display: none;
 }
 
+/* the progress bar and the loading panel sit together at the bottom */
+#status-bottom {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 3%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 0 16px;
+	font-family: 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
 #status-progress {
-	bottom: 10%;
-	width: 50%;
+	position: static;
+	width: min(560px, 86%);
 	margin: 0 auto;
+	accent-color: #ffaa2b;
+}
+
+#status-info {
+	width: min(640px, 100%);
+	box-sizing: border-box;
+	background: rgba(7, 9, 12, 0.82);
+	border: 1px solid #33445a;
+	border-radius: 12px;
+	padding: 12px 16px;
+	color: #d9dee5;
+	font-size: 14px;
+	line-height: 1.45;
+	text-align: center;
+}
+
+#status-info b {
+	color: #ffaa2b;
+}
+
+#status-info .size {
+	font-weight: 700;
+	color: #fff;
+	margin-bottom: 4px;
+}
+
+#status-info ul {
+	list-style: none;
+	margin: 6px 0 0;
+	padding: 0;
+	color: #b8c1cc;
+	font-size: 13px;
+}
+
+#status-info a {
+	color: #ffaa2b;
+}
+
+@media (max-height: 520px) {
+	#status-info ul {
+		display: none;
+	}
 }
 
 #status-notice {
@@ -97,22 +154,26 @@ body {
 	</head>
 	<body>
 		<canvas id="canvas">
-			Your browser does not support the canvas tag.
+			Tarayıcın canvas etiketini desteklemiyor. / Your browser does not support the canvas tag.
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			NEXABLAST tarayıcıda JavaScript ile çalışır: JavaScript'i aç ya da güncel Chrome, Edge veya Firefox kullan.<br>
+			NEXABLAST needs JavaScript in the browser: turn it on, or use a current Chrome, Edge or Firefox.
 		</noscript>
 
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
+			<div id="status-bottom">
+				<progress id="status-progress"></progress>
+				<div id="status-info" hidden></div>
+			</div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"mechs.pck":64703156,"index.pck":74341488,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"mechs.pck":74638428,"index.pck":78487840,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -120,6 +181,48 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
+	const statusInfo = document.getElementById('status-info');
+
+	// The site's language rule (tools/site_build.py, site.js): Turkish when the visitor picked TR with the TR / EN
+	// switch, English otherwise. The game itself follows its own language setting.
+	let tr = false;
+	try {
+		tr = localStorage.getItem('nx_lang') === 'tr';
+	} catch (e) { /* storage blocked: English */ }
+	document.documentElement.lang = tr ? 'tr' : 'en';
+	const TEXT = tr ? {
+		loading: 'Arena yükleniyor…',
+		size: (a, b) => `${a} / ${b} MB indirildi`,
+		first: 'İlk açılışta yaklaşık 190 MB iner; sonraki açılışlar tarayıcı önbelleğinden çok daha hızlıdır.',
+		tips: [
+			'<b>PC:</b> WASD hareket, fare nişan, sol tık silah, sağ tık bomba, R özel yetenek, E yetenek, Space KAÇIŞ.',
+			'<b>Telefon:</b> sol başparmakla yürü; sağ başparmakla sürükle, bırakınca ateş edersin. KAÇIŞ düğmesiyle kaç.',
+			'Ayrıntılı rehber oyunun içinde: <b>?</b> düğmesi. Aynı hesapla telefonda ve PC\'de de oynarsın.',
+		],
+		back: 'Siteye dön',
+		home: '../',
+		unknown: 'Bilinmeyen bir hata oluştu.',
+		missing: 'Hata\nOyunun tarayıcıda çalışması için gereken şu özellikler eksik:\n',
+		retry: '\nSayfayı yenile; olmazsa güncel Chrome, Edge ya da Firefox ile dene.',
+	} : {
+		loading: 'Loading the arena…',
+		size: (a, b) => `${a} / ${b} MB downloaded`,
+		first: 'The first start downloads about 190 MB; later starts load from your browser\'s cache and are much faster.',
+		tips: [
+			'<b>PC:</b> WASD to move, mouse to aim, left click gun, right click bomb, R special, E ability, Space DODGE.',
+			'<b>Phone:</b> left thumb walks; drag with the right thumb and let go to fire. The DODGE button dodges.',
+			'The full guide is in the game: the <b>?</b> button. One account works on phone and PC too.',
+		],
+		back: 'Back to the site',
+		home: '../en/',
+		unknown: 'An unknown error occurred.',
+		missing: 'Error\nYour browser is missing features the game needs:\n',
+		retry: '\nReload the page; if that fails, try a current Chrome, Edge or Firefox.',
+	};
+	statusInfo.innerHTML = `<div class="size" id="status-size">${TEXT.loading}</div><div>${TEXT.first}</div>`
+		+ `<ul>${TEXT.tips.map((t) => `<li>${t}</li>`).join('')}</ul>`
+		+ `<div style="margin-top:6px"><a href="${TEXT.home}">← ${TEXT.back}</a></div>`;
+	const statusSize = document.getElementById('status-size');
 
 	let initializing = true;
 	let statusMode = '';
@@ -135,6 +238,7 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 		statusOverlay.style.visibility = 'visible';
 		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusInfo.hidden = mode !== 'progress';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}
@@ -153,11 +257,11 @@ const engine = new Engine(GODOT_CONFIG);
 	function displayFailureNotice(err) {
 		console.error(err);
 		if (err instanceof Error) {
-			setStatusNotice(err.message);
+			setStatusNotice(err.message + TEXT.retry);
 		} else if (typeof err === 'string') {
-			setStatusNotice(err);
+			setStatusNotice(err + TEXT.retry);
 		} else {
-			setStatusNotice('An unknown error occurred.');
+			setStatusNotice(TEXT.unknown + TEXT.retry);
 		}
 		setStatusMode('notice');
 		initializing = false;
@@ -195,8 +299,7 @@ const engine = new Engine(GODOT_CONFIG);
 			});
 		} else {
 			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
+			displayFailureNotice(TEXT.missing + missing.join('\n'));
 		}
 	} else {
 		setStatusMode('progress');
@@ -208,6 +311,7 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+					statusSize.textContent = TEXT.size(Math.round(current / 1048576), Math.round(total / 1048576));
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
