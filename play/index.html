@@ -173,7 +173,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"mechs.pck":74638428,"index.pck":78487840,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"mechs.pck":74638428,"index.pck":78634320,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -193,7 +193,7 @@ const engine = new Engine(GODOT_CONFIG);
 	const TEXT = tr ? {
 		loading: 'Arena yükleniyor…',
 		size: (a, b) => `${a} / ${b} MB indirildi`,
-		first: 'İlk açılışta yaklaşık 190 MB iner; sonraki açılışlar tarayıcı önbelleğinden çok daha hızlıdır.',
+		first: 'İlk açılışta yaklaşık 193 MB iner; sonraki açılışlar tarayıcı önbelleğinden çok daha hızlıdır.',
 		tips: [
 			'<b>PC:</b> WASD hareket, fare nişan, sol tık silah, sağ tık bomba, R özel yetenek, E yetenek, Space KAÇIŞ.',
 			'<b>Telefon:</b> sol başparmakla yürü; sağ başparmakla sürükle, bırakınca ateş edersin. KAÇIŞ düğmesiyle kaç.',
@@ -207,7 +207,7 @@ const engine = new Engine(GODOT_CONFIG);
 	} : {
 		loading: 'Loading the arena…',
 		size: (a, b) => `${a} / ${b} MB downloaded`,
-		first: 'The first start downloads about 190 MB; later starts load from your browser\'s cache and are much faster.',
+		first: 'The first start downloads about 193 MB; later starts load from your browser\'s cache and are much faster.',
 		tips: [
 			'<b>PC:</b> WASD to move, mouse to aim, left click gun, right click bomb, R special, E ability, Space DODGE.',
 			'<b>Phone:</b> left thumb walks; drag with the right thumb and let go to fire. The DODGE button dodges.',
@@ -311,7 +311,7 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
-					statusSize.textContent = TEXT.size(Math.round(current / 1048576), Math.round(total / 1048576));
+					statusSize.textContent = TEXT.size(Math.round(current / 1e6), Math.round(total / 1e6));  // MB as the site counts them
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
