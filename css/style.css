@@ -241,3 +241,12 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:18px;
 @media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.stores a,.stores .store-off{display:inline-block;line-height:0;border-radius:8px}
+.stores img{height:46px;width:auto;display:block}
+.stores a:focus-visible{outline:2px solid var(--amber,#ffa53a);outline-offset:3px}
+.store-note{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.store-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.store-note a:hover{color:#fff}
+.plat .stores{margin-top:auto}
+.hero .store-note{color:#c9cfd8}
