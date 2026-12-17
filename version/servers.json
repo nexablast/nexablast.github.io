@@ -33,7 +33,8 @@
    ],
    "web_extract": [
     "TR0X01"
-   ]
+   ],
+   "region": "TR"
   },
   {
    "ip": "185.190.18.120",
@@ -57,7 +58,8 @@
    "web": [],
    "web_ranked": [],
    "web_squad": [],
-   "web_extract": []
+   "web_extract": [],
+   "region": "US"
   }
  ]
 }
