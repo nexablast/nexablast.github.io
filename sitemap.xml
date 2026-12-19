@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://nexablast.github.io/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://nexablast.github.io/en/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://nexablast.github.io/hikaye.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://nexablast.github.io/en/story.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://nexablast.github.io/blog/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://nexablast.github.io/en/blog/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://nexablast.github.io/</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/en/</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/hikaye.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/en/story.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/blog/</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/en/blog/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://nexablast.github.io/blog/nexablast-2-1-0-guncellemesi.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/blog/nexablast-2-2-0-guncellemesi.html</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://nexablast.github.io/blog/nexablast-1-9-0-guncellemesi.html</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://nexablast.github.io/blog/nexablast-1-8-4-guncellemesi.html</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://nexablast.github.io/blog/nexablast-1-7-0-guncellemesi.html</loc><lastmod>2026-12-14</lastmod></url>
@@ -25,6 +26,7 @@
 <url><loc>https://nexablast.github.io/blog/nexablast-mech-savasi-taktikleri.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://nexablast.github.io/blog/nexablast-etkinlikleri-ve-turnuvalari.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://nexablast.github.io/en/blog/nexablast-2-1-0-update.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/en/blog/nexablast-2-2-0-update.html</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://nexablast.github.io/en/blog/nexablast-1-9-0-update.html</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://nexablast.github.io/en/blog/nexablast-1-8-4-update.html</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://nexablast.github.io/en/blog/nexablast-1-7-0-update.html</loc><lastmod>2026-12-14</lastmod></url>
@@ -42,8 +44,10 @@
 <url><loc>https://nexablast.github.io/en/blog/nexablast-beginners-guide.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://nexablast.github.io/en/blog/nexablast-mech-combat-tactics.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://nexablast.github.io/en/blog/nexablast-events-and-tournaments.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://nexablast.github.io/privacy.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://nexablast.github.io/terms.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://nexablast.github.io/press.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://nexablast.github.io/delete-account.html</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://nexablast.github.io/privacy.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/terms.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/press.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/delete-account.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/iletisim.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://nexablast.github.io/unsubscribe.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
